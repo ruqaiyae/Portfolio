@@ -21,6 +21,8 @@ export type Project = {
   context: string;
   dates?: string;
   links: { live?: string; github?: string };
+  // Screenshots live in public/projects/<slug>/. The first is the cover.
+  images: string[];
   featured: boolean;
   sections: ProjectSection[];
 };
@@ -42,6 +44,7 @@ export const projects: Project[] = [
       live: "https://globe-genius-ai-beta.vercel.app",
       github: "https://github.com/ruqaiyae/GlobeGeniusAI",
     },
+    images: [],
     featured: true,
     sections: [
       {
@@ -90,6 +93,7 @@ export const projects: Project[] = [
       live: "https://memorease-mpqt.onrender.com",
       github: "https://github.com/ruqaiyae/MemorEase",
     },
+    images: [],
     featured: true,
     sections: [
       {
@@ -141,6 +145,7 @@ export const projects: Project[] = [
     context: "Personal project, built with an AI agent (Claude Code)",
     dates: "Aug 2026 – present",
     links: { live: "https://the-family-kitchen-app.vercel.app/" },
+    images: [],
     featured: true,
     sections: [
       {
@@ -185,6 +190,7 @@ export const projects: Project[] = [
     context: "Personal project, built with an AI agent",
     dates: "Oct 2026",
     links: { live: "https://home-haven.endlessjuice2.chatgpt.site/" },
+    images: [],
     featured: false,
     sections: [
       {
@@ -228,6 +234,7 @@ export const projects: Project[] = [
       live: "https://ruqaiyae.github.io/AquaQuest/",
       github: "https://github.com/ruqaiyae/AquaQuest",
     },
+    images: [],
     featured: false,
     sections: [
       {
