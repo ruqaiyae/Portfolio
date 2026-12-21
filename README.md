@@ -20,6 +20,7 @@ Other commands:
 | --- | --- |
 | Hero, About, Skills, Contact text, links | `src/data/site.ts` |
 | Experience timeline | `src/data/experience.ts` |
+| Recommendations | `src/data/recommendations.ts` |
 | Projects (text, tags, links, screenshots, order) | `src/data/projects.ts` |
 | Colors, light and dark mode | `src/app/globals.css` |
 | Page title and link-preview text | `src/app/layout.tsx` |
