@@ -4,7 +4,7 @@ import { Section } from "./Section";
 
 export function Experience() {
   return (
-    <Section id="experience" label="Experience" title="Where I’ve worked">
+    <Section id="experience" label="Experience" title="Where I’ve worked" bare>
       {/* An ordered list with a thin line down the left; each job gets a dot */}
       <ol className="relative max-w-3xl space-y-12 border-l-2 border-border pl-8">
         {experience.map((job) => (
