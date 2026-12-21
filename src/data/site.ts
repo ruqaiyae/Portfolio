@@ -9,11 +9,15 @@ export const site = {
   email: "ruqaiyaelectricwala@gmail.com",
   github: "https://github.com/ruqaiyae",
   linkedin: "https://www.linkedin.com/in/ruqaiya-electricwala/",
+  // To show your photo: put it in the `public` folder (for example
+  // public/ruqaiya.jpg) and change null to "/ruqaiya.jpg".
+  photo: null as string | null,
 };
 
 export const hero = {
-  heading:
-    "Hi, I’m Ruqaiya, a Full-Stack Developer who turns ideas into interactive experiences, with and without AI.",
+  // The heading is split so the first part can be bold, as in the mockup.
+  headingLead: "Hi, I’m Ruqaiya, a Full-Stack Developer",
+  headingRest: " who turns ideas into interactive experiences, with and without AI.",
   subheading:
     "Former teacher turned developer. I swapped the blackboard for the keyboard, and now I yell at the screen instead of the students (kidding… only about the latter).",
 };
