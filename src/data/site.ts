@@ -15,11 +15,10 @@ export const site = {
 };
 
 export const hero = {
-  // The heading is split so the first part can be bold, as in the mockup,
-  // and so "Full-Stack Developer" never breaks across two lines.
-  headingLead: "Hi, I’m Ruqaiya, a ",
-  headingRole: "Full-Stack Developer",
-  headingRest: " who turns ideas into interactive experiences, with and without AI.",
+  // The heading, one entry per line, so the line breaks always fall in the
+  // same places. The first two lines are bold, as in the mockup.
+  headingBold: ["Hi, I’m Ruqaiya,", "a Full-Stack Developer"],
+  headingRest: ["who turns ideas into", "interactive experiences,", "with and without AI."],
   subheading:
     "Former teacher turned developer. I swapped the blackboard for the keyboard, and now I yell at the screen instead of the students (kidding… only about the latter).",
 };

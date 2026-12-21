@@ -41,15 +41,23 @@ export function Hero() {
       />
       <div className="mx-auto grid w-full max-w-[1200px] items-center gap-12 px-6 py-16 md:grid-cols-[1.4fr_1fr] md:py-24">
         <div className="order-2 md:order-1">
+          {/* Each line is its own block that never wraps, so the breaks stay
+              exactly where you chose. The font shrinks on smaller screens so
+              the longest line still fits. */}
           <h1
             id="hero-title"
-            className="text-[clamp(1.75rem,8.5vw,2.25rem)] leading-tight tracking-tight sm:text-5xl lg:text-[3.15rem]"
+            className="text-[clamp(1.35rem,7.4vw,2.25rem)] leading-tight tracking-tight sm:text-5xl md:text-[2.1rem] lg:text-[2.9rem] xl:text-[3.25rem]"
           >
-            <span className="font-bold">
-              {hero.headingLead}
-              <span className="whitespace-nowrap">{hero.headingRole}</span>
-            </span>
-            <span className="font-normal">{hero.headingRest}</span>
+            {hero.headingBold.map((line) => (
+              <span key={line} className="block font-bold whitespace-nowrap">
+                {line}{" "}
+              </span>
+            ))}
+            {hero.headingRest.map((line) => (
+              <span key={line} className="block whitespace-nowrap">
+                {line}{" "}
+              </span>
+            ))}
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{hero.subheading}</p>
           <div className="mt-8 flex flex-wrap gap-4">
