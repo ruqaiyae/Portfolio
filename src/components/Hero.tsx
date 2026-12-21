@@ -43,7 +43,7 @@ export function Hero() {
         <div className="order-2 md:order-1">
           <h1
             id="hero-title"
-            className="text-4xl leading-tight tracking-tight sm:text-5xl lg:text-[3.15rem]"
+            className="text-[clamp(1.75rem,8.5vw,2.25rem)] leading-tight tracking-tight sm:text-5xl lg:text-[3.15rem]"
           >
             <span className="font-bold">
               {hero.headingLead}

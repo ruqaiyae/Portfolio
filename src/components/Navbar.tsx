@@ -2,6 +2,7 @@
 // A client component because the phone menu opens and closes.
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { site } from "@/data/site";
 import { CloseIcon, MenuIcon } from "./icons";
@@ -17,6 +18,23 @@ const links = [
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  const pathname = usePathname(); // the current page, e.g. "/" or "/projects"
+
+  // Phone menu links. On the home page, closing the menu changes the page
+  // height at the same moment the browser would scroll, which cancels the
+  // scroll. So: close the menu first, then scroll once it has disappeared.
+  function handleMenuLink(event: React.MouseEvent<HTMLAnchorElement>, href: string) {
+    setOpen(false);
+    if (pathname !== "/") return; // on other pages, the normal link works
+    event.preventDefault();
+    const id = href.split("#")[1];
+    // setTimeout waits until the menu has closed. scrollIntoView then follows
+    // the CSS in globals.css: smooth, unless the visitor prefers less motion.
+    setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView();
+      history.pushState(null, "", href); // keep the address bar in sync
+    }, 0);
+  }
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
@@ -73,7 +91,7 @@ export function Navbar() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  onClick={close}
+                  onClick={(event) => handleMenuLink(event, link.href)}
                   className="block py-3 text-base font-medium text-foreground"
                 >
                   {link.label}
