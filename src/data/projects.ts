@@ -144,7 +144,10 @@ export const projects: Project[] = [
     tech: ["Next.js", "React", "Supabase"],
     context: "Personal project, built with an AI agent (Claude Code)",
     dates: "Aug 2026 – present",
-    links: { live: "https://the-family-kitchen-app.vercel.app/" },
+    links: {
+      live: "https://the-family-kitchen-app.vercel.app/",
+      github: "https://github.com/ruqaiyae/the-family-kitchen",
+    },
     images: ["/projects/the-family-kitchen/cover.jpg"],
     featured: true,
     sections: [
