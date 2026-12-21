@@ -44,7 +44,7 @@ export const projects: Project[] = [
       live: "https://globe-genius-ai-beta.vercel.app",
       github: "https://github.com/ruqaiyae/GlobeGeniusAI",
     },
-    images: [],
+    images: ["/projects/globegenius/cover.jpg"],
     featured: true,
     sections: [
       {
@@ -93,7 +93,7 @@ export const projects: Project[] = [
       live: "https://memorease-mpqt.onrender.com",
       github: "https://github.com/ruqaiyae/MemorEase",
     },
-    images: [],
+    images: ["/projects/memorease/cover.jpg"],
     featured: true,
     sections: [
       {
@@ -145,7 +145,7 @@ export const projects: Project[] = [
     context: "Personal project, built with an AI agent (Claude Code)",
     dates: "Aug 2026 – present",
     links: { live: "https://the-family-kitchen-app.vercel.app/" },
-    images: [],
+    images: ["/projects/the-family-kitchen/cover.jpg"],
     featured: true,
     sections: [
       {
@@ -190,7 +190,7 @@ export const projects: Project[] = [
     context: "Personal project, built with an AI agent",
     dates: "Oct 2026",
     links: { live: "https://home-haven.endlessjuice2.chatgpt.site/" },
-    images: [],
+    images: ["/projects/home-haven/cover.jpg"],
     featured: false,
     sections: [
       {
@@ -234,7 +234,7 @@ export const projects: Project[] = [
       live: "https://ruqaiyae.github.io/AquaQuest/",
       github: "https://github.com/ruqaiyae/AquaQuest",
     },
-    images: [],
+    images: ["/projects/aquaquest/cover.jpg"],
     featured: false,
     sections: [
       {

@@ -16,6 +16,15 @@ export const metadata: Metadata = {
   title: "Ruqaiya Electricwala | Full-Stack Developer",
   description:
     "Full-stack developer in the San Francisco Bay Area building web apps with TypeScript, React, Next.js and Node.js, with and without AI.",
+  // Extra details for link previews on LinkedIn, Slack and other sites.
+  // The preview picture itself comes from opengraph-image.tsx.
+  openGraph: {
+    type: "website",
+    siteName: "Ruqaiya Electricwala",
+    title: "Ruqaiya Electricwala | Full-Stack Developer",
+    description:
+      "Full-stack developer in the San Francisco Bay Area building web apps with TypeScript, React, Next.js and Node.js, with and without AI.",
+  },
 };
 
 // This layout wraps every page: navbar on top, the page in the middle,
