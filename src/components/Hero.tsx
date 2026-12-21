@@ -45,7 +45,10 @@ export function Hero() {
             id="hero-title"
             className="text-4xl leading-tight tracking-tight sm:text-5xl lg:text-[3.15rem]"
           >
-            <span className="font-bold">{hero.headingLead}</span>
+            <span className="font-bold">
+              {hero.headingLead}
+              <span className="whitespace-nowrap">{hero.headingRole}</span>
+            </span>
             <span className="font-normal">{hero.headingRest}</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{hero.subheading}</p>

@@ -1,15 +1,25 @@
 "use client";
+// "use client" means this runs in the visitor's browser, because it
+// responds to clicks and saves the visitor's choice.
 
-import { useTheme } from "next-themes";
 import { MoonIcon, SunIcon } from "./icons";
 
 export function ThemeToggle() {
-  const { resolvedTheme, setTheme } = useTheme();
+  function toggle() {
+    // Adds class="dark" to <html> if it's missing, removes it if present.
+    const isDark = document.documentElement.classList.toggle("dark");
+    try {
+      // Remember the choice for the next visit (read by the script in layout.tsx).
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    } catch {
+      // Some browsers block storage in private mode; the toggle still works.
+    }
+  }
 
   return (
     <button
       type="button"
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      onClick={toggle}
       aria-label="Switch between light and dark mode"
       className="rounded-full p-2 text-muted transition-colors hover:bg-surface-muted hover:text-foreground"
     >
