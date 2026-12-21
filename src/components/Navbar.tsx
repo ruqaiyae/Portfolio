@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/data/site";
 import { CloseIcon, MenuIcon } from "./icons";
 import { ThemeToggle } from "./ThemeToggle";
@@ -36,6 +36,30 @@ export function Navbar() {
     }, 0);
   }
 
+  // Your name always goes to the very top of the home page.
+  const goingHome = useRef(false);
+
+  function handleNameClick(event: React.MouseEvent<HTMLAnchorElement>) {
+    setOpen(false);
+    if (pathname === "/") {
+      // Already home: scroll up and clear any #section from the address.
+      event.preventDefault();
+      window.scrollTo({ top: 0 });
+      history.pushState(null, "", "/");
+    } else {
+      goingHome.current = true; // finish the job once the home page has loaded
+    }
+  }
+
+  // Runs whenever the page changes. If we just came home via your name,
+  // make sure we land at the top.
+  useEffect(() => {
+    if (pathname === "/" && goingHome.current) {
+      goingHome.current = false;
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+  }, [pathname]);
+
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <nav
@@ -43,7 +67,7 @@ export function Navbar() {
         className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between px-6"
         onKeyDown={(e) => e.key === "Escape" && close()}
       >
-        <Link href="/" onClick={close} className="text-lg font-semibold tracking-tight">
+        <Link href="/" onClick={handleNameClick} className="text-lg font-semibold tracking-tight">
           {site.name}
         </Link>
 
