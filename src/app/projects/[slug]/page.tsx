@@ -59,7 +59,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
       <header className="mt-8">
         <Tags tags={project.tags} />
         <h1 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">{project.title}</h1>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{project.tagline}</p>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-balance text-muted">{project.tagline}</p>
         <div className="mt-6 flex flex-wrap gap-2">
           <ProjectLinks project={project} />
         </div>

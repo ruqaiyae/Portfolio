@@ -15,7 +15,7 @@ export function Contact() {
             <h2 id="contact-title" className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">
               {contact.title}
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+            <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-balance text-muted">
               {contact.text}
             </p>
 
