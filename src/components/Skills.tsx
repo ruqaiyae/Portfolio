@@ -9,15 +9,15 @@ export function Skills() {
         {skillGroups.map((group) => (
           <div
             key={group.name}
-            className="grid gap-3 p-5 md:grid-cols-[200px_1fr] md:items-center md:gap-6 md:px-8"
+            className="grid gap-2 px-5 py-3 md:grid-cols-[170px_1fr] md:items-center md:gap-6 md:px-6"
           >
-            <dt className="font-semibold">{group.name}</dt>
+            <dt className="text-sm font-semibold">{group.name}</dt>
             <dd>
-              <ul className="flex flex-wrap gap-2">
+              <ul className="flex flex-wrap gap-1.5">
                 {group.skills.map((skill) => (
                   <li
                     key={skill}
-                    className="rounded-full border border-border bg-background px-3 py-1 text-sm text-muted"
+                    className="rounded-full border border-border bg-background px-2.5 py-0.5 text-xs text-muted"
                   >
                     {skill}
                   </li>
