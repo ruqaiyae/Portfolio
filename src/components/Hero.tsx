@@ -7,7 +7,7 @@ import { hero, site } from "@/data/site";
 function ProfilePhoto() {
   return (
     <div className="relative mx-auto aspect-square w-56 sm:w-72 md:w-full md:max-w-sm">
-      <div aria-hidden className="absolute -inset-6 rounded-full bg-brand/20 blur-3xl" />
+      <div aria-hidden className="absolute -inset-6 rounded-full bg-brand/20 blur-3xl dark:bg-brand/10" />
       <div className="relative size-full overflow-hidden rounded-full border-4 border-surface bg-primary-soft shadow-xl">
         {site.photo ? (
           <Image

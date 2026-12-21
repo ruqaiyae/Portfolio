@@ -48,7 +48,7 @@ export function CoverImage({
           fill
           sizes={sizes}
           priority={priority}
-          className="object-cover object-top"
+          className="object-cover object-top dark:brightness-90"
         />
       ) : (
         <div

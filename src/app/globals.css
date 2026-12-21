@@ -42,25 +42,29 @@
 }
 
 .dark {
-  --background: #0c0f0f;
-  --surface: #151a1a;
-  --surface-muted: #1c2222;
+  /*
+    A dimmed version of the light theme: warm charcoal (like the light
+    theme's warm off-white, with the lights turned down) instead of a cold
+    green-black, and a softer teal that doesn't glare.
+  */
+  --background: #1c1a18;
+  --surface: #252220;
+  --surface-muted: #2c2926;
 
-  --foreground: #f5f5f4;
+  --foreground: #ede8e3;
   --muted: #a8a29e;
 
-  --border: #2a3131;
+  --border: #3a3532;
 
-  /* On a dark background the bright teal passes contrast, so we use it directly */
   --brand: #14b8a6;
-  --primary: #2dd4bf;
-  --primary-hover: #5eead4;
-  --primary-foreground: #042f2e;
-  --primary-soft: #102826;
+  --primary: #5fcfc0;
+  --primary-hover: #86ddd1;
+  --primary-foreground: #14302c;
+  --primary-soft: #1f2826;
 
   --accent: #fb7185;
   --accent-strong: #fda4af;
-  --accent-soft: #2a1519;
+  --accent-soft: #33201f;
 }
 
 /*
