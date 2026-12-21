@@ -1,7 +1,7 @@
 // Temporary preview of the design system. The real home page replaces this.
 export default function Home() {
   return (
-    <main className="mx-auto w-full max-w-[1200px] px-6 py-20">
+    <div className="mx-auto w-full max-w-[1200px] px-6 py-20">
       <h1 className="text-4xl font-bold tracking-tight">Design system preview</h1>
       <p className="mt-4 text-muted">Muted text for secondary information.</p>
       <div className="mt-8 flex gap-4">
@@ -15,6 +15,6 @@ export default function Home() {
           Coral tag
         </span>
       </div>
-    </main>
+    </div>
   );
 }
