@@ -19,7 +19,18 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["500", "700"],
 });
 
+// The site's permanent web address. Vercel fills in
+// VERCEL_PROJECT_PRODUCTION_URL on every build (for example
+// "portfolio-eta-smoky.vercel.app", or your own domain once you add one),
+// so this never needs updating by hand. Locally it falls back to localhost.
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : "http://localhost:3000";
+
 export const metadata: Metadata = {
+  // Lets link previews (LinkedIn, Slack…) use full addresses for the
+  // preview picture.
+  metadataBase: new URL(siteUrl),
   title: "Ruqaiya Electricwala | Full-Stack Developer",
   description:
     "Full-stack developer in the San Francisco Bay Area building web apps with TypeScript, React, Next.js and Node.js, with and without AI.",
