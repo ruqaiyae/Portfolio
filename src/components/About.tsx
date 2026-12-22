@@ -9,7 +9,7 @@ const RIGHT_COLUMN_STARTS_AT = "LearningFuze’s";
 export function About() {
   const [first, second, ...rest] = about.paragraphs;
   const cut = second.indexOf(RIGHT_COLUMN_STARTS_AT);
-  const text = "text-[15px] md:text-lg leading-[1.7] text-muted";
+  const text = "text-base md:text-lg leading-[1.7] text-muted";
 
   return (
     <Section id="about" label="About" title={about.title}>

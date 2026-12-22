@@ -24,7 +24,7 @@ function RecommendationCard({ rec }: { rec: Recommendation }) {
   return (
     <figure className="flex flex-col rounded-2xl border border-border bg-surface p-6 md:p-8">
       {/* The highlight: one sentence from their recommendation, word for word */}
-      <blockquote className="font-display text-base leading-snug font-medium md:text-[1.375rem]">
+      <blockquote className="font-display text-lg leading-snug font-medium md:text-[1.375rem]">
         <span aria-hidden className="mr-1 text-primary">
           “
         </span>

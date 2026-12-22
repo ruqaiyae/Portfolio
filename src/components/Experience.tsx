@@ -15,7 +15,7 @@ export function Experience() {
               {job.dates} · {job.location}
             </p>
             <div>
-              <h3 className="text-lg font-bold tracking-tight md:text-2xl">{job.role}</h3>
+              <h3 className="text-xl font-bold tracking-tight md:text-2xl">{job.role}</h3>
               <p className="mt-1 font-semibold">{job.organization}</p>
               <ul className="mt-3 list-disc space-y-1.5 pl-5 leading-relaxed text-muted">
                 {job.bullets.map((bullet) => (

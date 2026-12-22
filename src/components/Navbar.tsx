@@ -87,7 +87,7 @@ export function Navbar() {
         <Link
           href="/"
           onClick={handleNameClick}
-          className={`font-display text-base font-bold md:text-xl tracking-tight ${onPhoto ? "xl:text-white" : ""}`}
+          className={`font-display text-lg font-bold md:text-xl tracking-tight ${onPhoto ? "xl:text-white" : ""}`}
         >
           {site.name}
         </Link>
@@ -127,7 +127,7 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="rounded-full p-2 text-muted hover:bg-surface-muted hover:text-foreground"
+            className="flex size-11 items-center justify-center rounded-full text-muted hover:bg-surface-muted hover:text-foreground"
           >
             {open ? <CloseIcon className="size-6" /> : <MenuIcon className="size-6" />}
           </button>

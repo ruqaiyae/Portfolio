@@ -8,7 +8,7 @@ export function Skills() {
       <dl className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
         {skillGroups.map((group) => (
           <div key={group.name}>
-            <dt className="text-[15px] font-semibold">{group.name}</dt>
+            <dt className="font-semibold">{group.name}</dt>
             <dd className="mt-2.5 leading-[1.7] text-muted">{group.skills.join(", ")}</dd>
           </div>
         ))}

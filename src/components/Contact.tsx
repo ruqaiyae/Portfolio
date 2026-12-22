@@ -6,7 +6,7 @@ export function Contact() {
 
   return (
     <Section id="contact" label="Contact" title={contact.title}>
-      <p className="-mt-3 max-w-[600px] text-[15px] md:text-lg leading-relaxed text-muted md:-mt-5">{contact.text}</p>
+      <p className="-mt-3 max-w-[600px] text-base md:text-lg leading-relaxed text-muted md:-mt-5">{contact.text}</p>
 
       {/* Your email, big. mailto: opens the visitor's email app with it filled in.
           overflow-wrap lets it break on very narrow phones instead of overflowing. */}

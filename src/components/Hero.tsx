@@ -62,39 +62,40 @@ export function Hero() {
       <BackgroundPhoto />
       <div className="mx-auto grid w-full max-w-[1200px] items-center gap-12 px-6 py-14 md:grid-cols-[minmax(0,1fr)_auto] md:py-20 xl:grid-cols-1 xl:pt-[180px] xl:pb-[170px]">
         <div>
-          {/* Each line is its own block that never wraps, so the breaks stay
-              exactly where you chose. The font shrinks on smaller screens so
-              the longest line still fits. */}
+          {/* From 768px, where your photo sits beside the text, each line is
+              its own block that never wraps, so the breaks stay exactly where
+              you chose. On phones, where the photo is below, the headline
+              wraps naturally like normal text. */}
           <h1
             id="hero-title"
-            className="text-[clamp(1rem,4.8vw,2.25rem)] leading-[1.1] font-medium tracking-tight sm:text-[2.5rem] md:text-[2.1rem] lg:text-[2.9rem] xl:text-[3.75rem] xl:text-white"
+            className="text-[clamp(1.75rem,8vw,1.875rem)] leading-[1.15] font-medium tracking-tight sm:text-[2.25rem] md:leading-[1.1] md:text-[2.1rem] lg:text-[2.9rem] xl:text-[3.75rem] xl:text-white"
           >
-            <span className="block font-bold whitespace-nowrap">{hero.headingBold[0]} </span>
-            <span className="block font-bold whitespace-nowrap">
+            <span className="font-bold md:block md:whitespace-nowrap">{hero.headingBold[0]} </span>
+            <span className="font-bold md:block md:whitespace-nowrap">
               a{" "}
               <span className="highlight xl:rounded-lg xl:bg-brand xl:bg-none xl:px-2.5 xl:text-[#1e2a5a]">
                 {site.role}
               </span>{" "}
             </span>
             {hero.headingRest.map((line) => (
-              <span key={line} className="block whitespace-nowrap">
+              <span key={line} className="md:block md:whitespace-nowrap">
                 {line}{" "}
               </span>
             ))}
           </h1>
-          <p className="mt-6 max-w-[640px] text-[15px] md:mt-7 leading-relaxed text-muted md:text-[1.1875rem] xl:text-[#dce3f3]">
+          <p className="mt-6 max-w-[640px] text-base md:mt-7 leading-relaxed text-muted md:text-[1.1875rem] xl:text-[#dce3f3]">
             {hero.subheading}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/#projects"
-              className="rounded-[10px] bg-foreground px-5 py-3 text-[15px] font-semibold md:px-6 md:py-3.5 md:text-base text-background transition-colors hover:bg-primary xl:bg-brand xl:text-[#1e2a5a] xl:hover:bg-white"
+              className="inline-flex min-h-12 items-center rounded-[10px] bg-foreground px-6 py-3 font-semibold md:py-3.5 text-background transition-colors hover:bg-primary xl:bg-brand xl:text-[#1e2a5a] xl:hover:bg-white"
             >
               See my work
             </Link>
             <Link
               href="/#contact"
-              className="rounded-[10px] border-2 border-foreground px-5 py-2.5 text-[15px] font-semibold md:px-6 md:py-3 md:text-base transition-colors hover:border-primary hover:text-primary xl:border-white xl:text-white xl:hover:border-brand xl:hover:text-brand"
+              className="inline-flex min-h-12 items-center rounded-[10px] border-2 border-foreground px-6 py-2.5 font-semibold md:py-3 transition-colors hover:border-primary hover:text-primary xl:border-white xl:text-white xl:hover:border-brand xl:hover:text-brand"
             >
               Get in touch
             </Link>

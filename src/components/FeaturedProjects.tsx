@@ -31,12 +31,12 @@ function ProjectRow({ project }: { project: Project }) {
         <p className="text-[13px] font-semibold tracking-wider text-muted uppercase">
           {project.tags.join(" · ")}
         </p>
-        <h3 className="mt-2 text-lg font-bold tracking-tight md:text-[2rem]">
+        <h3 className="mt-2 text-xl font-bold tracking-tight md:text-[2rem]">
           <Link href={caseStudy} className="hover:text-primary">
             {project.title}
           </Link>
         </h3>
-        <p className="mt-2.5 text-[15px] md:text-[17px] leading-relaxed text-muted">{project.cardText}</p>
+        <p className="mt-2.5 text-base md:text-[17px] leading-relaxed text-muted">{project.cardText}</p>
         <p className="mt-4 text-sm text-muted">{project.cardTech.join(" · ")}</p>
 
         <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
