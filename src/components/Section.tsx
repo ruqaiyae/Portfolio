@@ -21,7 +21,7 @@ export function Section({ id, label, title, children }: SectionProps) {
           </p>
           <h2
             id={`${id}-title`}
-            className="mt-1.5 text-[1.625rem] font-bold tracking-tight md:text-[2.75rem] md:leading-tight"
+            className="mt-1.5 text-[1.375rem] font-bold tracking-tight md:text-[2.75rem] md:leading-tight"
           >
             {title}
           </h2>

@@ -87,7 +87,7 @@ export function Navbar() {
         <Link
           href="/"
           onClick={handleNameClick}
-          className={`font-display text-lg font-bold md:text-xl tracking-tight ${onPhoto ? "xl:text-white" : ""}`}
+          className={`font-display text-base font-bold md:text-xl tracking-tight ${onPhoto ? "xl:text-white" : ""}`}
         >
           {site.name}
         </Link>

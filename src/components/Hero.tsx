@@ -67,7 +67,7 @@ export function Hero() {
               the longest line still fits. */}
           <h1
             id="hero-title"
-            className="text-[clamp(1.15rem,5.8vw,2.25rem)] leading-[1.1] font-medium tracking-tight sm:text-[2.5rem] md:text-[2.1rem] lg:text-[2.9rem] xl:text-[3.75rem] xl:text-white"
+            className="text-[clamp(1rem,4.8vw,2.25rem)] leading-[1.1] font-medium tracking-tight sm:text-[2.5rem] md:text-[2.1rem] lg:text-[2.9rem] xl:text-[3.75rem] xl:text-white"
           >
             <span className="block font-bold whitespace-nowrap">{hero.headingBold[0]} </span>
             <span className="block font-bold whitespace-nowrap">
@@ -82,19 +82,19 @@ export function Hero() {
               </span>
             ))}
           </h1>
-          <p className="mt-6 max-w-[640px] text-base md:mt-7 leading-relaxed text-muted md:text-[1.1875rem] xl:text-[#dce3f3]">
+          <p className="mt-6 max-w-[640px] text-[15px] md:mt-7 leading-relaxed text-muted md:text-[1.1875rem] xl:text-[#dce3f3]">
             {hero.subheading}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/#projects"
-              className="rounded-[10px] bg-foreground px-6 py-3.5 font-semibold text-background transition-colors hover:bg-primary xl:bg-brand xl:text-[#1e2a5a] xl:hover:bg-white"
+              className="rounded-[10px] bg-foreground px-5 py-3 text-[15px] font-semibold md:px-6 md:py-3.5 md:text-base text-background transition-colors hover:bg-primary xl:bg-brand xl:text-[#1e2a5a] xl:hover:bg-white"
             >
               See my work
             </Link>
             <Link
               href="/#contact"
-              className="rounded-[10px] border-2 border-foreground px-6 py-3 font-semibold transition-colors hover:border-primary hover:text-primary xl:border-white xl:text-white xl:hover:border-brand xl:hover:text-brand"
+              className="rounded-[10px] border-2 border-foreground px-5 py-2.5 text-[15px] font-semibold md:px-6 md:py-3 md:text-base transition-colors hover:border-primary hover:text-primary xl:border-white xl:text-white xl:hover:border-brand xl:hover:text-brand"
             >
               Get in touch
             </Link>

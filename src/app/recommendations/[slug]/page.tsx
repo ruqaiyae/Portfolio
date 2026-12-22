@@ -46,7 +46,7 @@ export default async function RecommendationPage(props: PageProps<"/recommendati
       <p className="mt-10 font-display text-sm font-bold tracking-[0.15em] text-primary uppercase">
         Recommendation
       </p>
-      <h1 className="mt-2 text-[1.625rem] font-bold tracking-tight md:text-[2.75rem] md:leading-tight">
+      <h1 className="mt-2 text-[1.375rem] font-bold tracking-tight md:text-[2.75rem] md:leading-tight">
         <span aria-hidden className="text-primary">“</span>
         {rec.highlight}
         <span aria-hidden className="text-primary">”</span>
@@ -56,7 +56,7 @@ export default async function RecommendationPage(props: PageProps<"/recommendati
         <RecommenderByline rec={rec} />
       </div>
 
-      <div className="mt-8 space-y-5 border-t-2 border-ink pt-8 text-base md:text-lg leading-[1.7] text-muted">
+      <div className="mt-8 space-y-5 border-t-2 border-ink pt-8 text-[15px] md:text-lg leading-[1.7] text-muted">
         {rec.paragraphs.map((paragraph) => (
           <p key={paragraph.slice(0, 40)}>{paragraph}</p>
         ))}

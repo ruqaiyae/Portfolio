@@ -161,3 +161,10 @@ body {
     border-radius: 0.2em;
   }
 }
+
+/* Phones: a slightly smaller base text size (15px instead of 16px) */
+@media (max-width: 767px) {
+  body {
+    font-size: 15px;
+  }
+}
