@@ -50,11 +50,11 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     name: "Security",
-    skills: ["JWT", "Argon2", "Cloudflare Turnstile", "Server-side secrets", "Firestore rules"],
+    skills: ["JWT", "Argon2", "Cloudflare Turnstile"],
   },
   {
     name: "Tools & Deployment",
-    skills: ["Git", "GitHub", "Vercel", "Render", "Netlify", "Figma", "Lighthouse"],
+    skills: ["Git", "GitHub", "Vercel", "Render", "Netlify", "Figma"],
   },
   {
     name: "Spoken Languages",
