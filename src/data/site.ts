@@ -49,14 +49,6 @@ export const skillGroups: SkillGroup[] = [
     skills: ["Google Gemini API", "Claude", "Cursor", "Codex", "ChatGPT Sites", "Muse"],
   },
   {
-    name: "AI Practice",
-    skills: [
-      "Writing requirements for AI agents",
-      "Setting review rules",
-      "Testing AI output",
-    ],
-  },
-  {
     name: "Security",
     skills: ["JWT", "Argon2", "Server-side secrets", "Firestore rules"],
   },

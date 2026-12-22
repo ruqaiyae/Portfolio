@@ -42,8 +42,10 @@ function BackgroundPhoto() {
     <div aria-hidden className="absolute inset-0 -z-10 hidden xl:block">
       <div className="absolute top-[-400px] h-[1733px] w-[2310px]" style={{ left }}>
         <Image src={site.heroPhoto} alt="" fill priority sizes="2310px" className="object-cover" />
-        {/* The navy fade that keeps the text readable, clearing before it reaches you */}
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(18,26,60,0.9)_0px,rgba(18,26,60,0.78)_528px,rgba(18,26,60,0.2)_765px,rgba(18,26,60,0)_924px)]" />
+        {/* The navy fade that keeps the text readable, clearing before it reaches you.
+            It starts as solid navy at the photo's left edge, so on very wide
+            screens the photo blends into the navy beside it with no visible edge. */}
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,#121a3c_0px,rgba(18,26,60,0.9)_160px,rgba(18,26,60,0.78)_528px,rgba(18,26,60,0.2)_765px,rgba(18,26,60,0)_924px)]" />
       </div>
     </div>
   );
