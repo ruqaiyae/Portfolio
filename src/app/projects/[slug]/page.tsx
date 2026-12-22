@@ -58,8 +58,8 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
 
       <header className="mt-8">
         <Tags tags={project.tags} />
-        <h1 className="mt-4 text-4xl font-bold tracking-tight md:text-5xl">{project.title}</h1>
-        <p className="mt-4 text-lg leading-relaxed text-balance text-muted">{project.tagline}</p>
+        <h1 className="mt-4 text-[1.875rem] font-bold tracking-tight md:text-5xl">{project.title}</h1>
+        <p className="mt-4 text-base leading-relaxed text-balance md:text-lg text-muted">{project.tagline}</p>
         <div className="mt-6 flex flex-wrap gap-2">
           <ProjectLinks project={project} />
         </div>
@@ -83,7 +83,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
         <div className="max-w-2xl space-y-10">
           {project.sections.map((section) => (
             <section key={section.heading}>
-              <h2 className="text-2xl font-bold tracking-tight">{section.heading}</h2>
+              <h2 className="text-xl font-bold tracking-tight md:text-2xl">{section.heading}</h2>
               {section.paragraphs?.map((paragraph) => (
                 <p key={paragraph.slice(0, 40)} className="mt-4 leading-relaxed text-muted">
                   {paragraph}
@@ -102,7 +102,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
 
         {gallery.length > 0 && (
           <aside aria-label="Gallery" className="space-y-4">
-            <h2 className="text-2xl font-bold tracking-tight">Gallery</h2>
+            <h2 className="text-xl font-bold tracking-tight md:text-2xl">Gallery</h2>
             {gallery.map((src, i) => (
               <div
                 key={src}

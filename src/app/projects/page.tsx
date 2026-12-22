@@ -13,8 +13,8 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <div className="mx-auto w-full max-w-[1200px] px-6 py-10 md:py-16">
-      <h1 className="text-4xl font-bold tracking-tight md:text-5xl">All Projects</h1>
-      <p className="mt-4 text-lg leading-relaxed text-balance text-muted">
+      <h1 className="text-[1.875rem] font-bold tracking-tight md:text-5xl">All Projects</h1>
+      <p className="mt-4 text-base leading-relaxed text-balance md:text-lg text-muted">
         Things I’ve built, from bootcamp projects to apps for real users, with and without AI.
       </p>
 

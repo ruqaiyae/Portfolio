@@ -16,12 +16,12 @@ export function Section({ id, label, title, children }: SectionProps) {
       <div className="mx-auto w-full max-w-[1200px] px-6">
         <FadeIn>
           <div aria-hidden className="mb-10 h-0.5 bg-ink md:mb-14" />
-          <p className="font-display text-sm font-bold tracking-[0.15em] text-primary uppercase">
+          <p className="font-display text-xs font-bold tracking-[0.15em] md:text-sm text-primary uppercase">
             {label}
           </p>
           <h2
             id={`${id}-title`}
-            className="mt-1.5 text-3xl font-bold tracking-tight md:text-[2.75rem] md:leading-tight"
+            className="mt-1.5 text-[1.625rem] font-bold tracking-tight md:text-[2.75rem] md:leading-tight"
           >
             {title}
           </h2>
