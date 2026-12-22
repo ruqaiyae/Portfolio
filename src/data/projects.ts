@@ -141,7 +141,7 @@ export const projects: Project[] = [
       "150+ family recipes from posts, notes, PDFs and voice notes, gathered in one place you can trust.",
     tags: ["Applied AI", "Built with AI"],
     cardTech: ["Next.js", "React", "Supabase"],
-    tech: ["Next.js", "React", "Supabase"],
+    tech: ["Next.js", "React", "Supabase", "Cloudflare Turnstile"],
     context: "Personal project, built with an AI agent (Claude Code)",
     dates: "Aug 2026 – present",
     links: {
