@@ -5,7 +5,7 @@ import { Section } from "./Section";
 
 export function Recommendations() {
   return (
-    <Section id="recommendations" label="Recommendations" title="What people say" bare>
+    <Section id="recommendations" label="Recommendations" title="What people say">
       <div className="space-y-6">
         {recommendations.map((rec) => (
           <figure key={rec.name} className="rounded-2xl border border-border bg-surface p-6 md:p-8">

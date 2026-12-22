@@ -1,10 +1,5 @@
 // Shared wrapper for every home-page section, so spacing and headings
-// stay consistent.
-//
-// Two modes:
-// - normal: the section sets its own page width and space above and below
-// - bare: for sections inside the home page's two columns, where the
-//   columns already set the width and the space between sections
+// stay consistent: a thick navy line, a small teal label, then the heading.
 
 import { FadeIn } from "./FadeIn";
 
@@ -13,33 +8,26 @@ type SectionProps = {
   label: string; // small teal label above the heading
   title: string;
   children: React.ReactNode;
-  bare?: boolean;
 };
 
-export function Section({ id, label, title, children, bare = false }: SectionProps) {
-  const content = (
-    <FadeIn>
-      <p className="text-sm font-semibold tracking-wider text-primary uppercase">{label}</p>
-      <h2 id={`${id}-title`} className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">
-        {title}
-      </h2>
-      <div className="mt-8 md:mt-10">{children}</div>
-    </FadeIn>
-  );
-
-  if (bare) {
-    // scroll-mt-8 leaves a little breathing room under the navbar
-    // when a link like /#about jumps here
-    return (
-      <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-8">
-        {content}
-      </section>
-    );
-  }
-
+export function Section({ id, label, title, children }: SectionProps) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="py-10 md:py-20">
-      <div className="mx-auto w-full max-w-[1200px] px-6">{content}</div>
+    <section id={id} aria-labelledby={`${id}-title`} className="py-10 md:py-14">
+      <div className="mx-auto w-full max-w-[1200px] px-6">
+        <FadeIn>
+          <div aria-hidden className="mb-10 h-0.5 bg-ink md:mb-14" />
+          <p className="font-display text-sm font-bold tracking-[0.15em] text-primary uppercase">
+            {label}
+          </p>
+          <h2
+            id={`${id}-title`}
+            className="mt-1.5 text-3xl font-bold tracking-tight md:text-[2.75rem] md:leading-tight"
+          >
+            {title}
+          </h2>
+          <div className="mt-8 md:mt-10">{children}</div>
+        </FadeIn>
+      </div>
     </section>
   );
 }
