@@ -141,7 +141,7 @@ body {
 }
 
 /*
-  The mint highlighter behind "Full-Stack Developer" and "together": the
+  The mint highlighter behind "Full-Stack Developer" in the hero: the
   bottom half of the line is painted mint. In dark mode the light text would
   sit on pale mint, so the whole word becomes a solid mint label instead.
   It sits in the "components" layer so Tailwind classes can still change it

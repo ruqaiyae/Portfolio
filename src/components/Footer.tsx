@@ -12,8 +12,8 @@ export async function Footer() {
   const year = await getYear();
 
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex w-full max-w-[1200px] flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row">
+    <footer className="mt-10 border-t border-border">
+      <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between gap-4 px-6 py-8">
         <p className="text-sm text-muted">
           © {year} {site.name}
         </p>
