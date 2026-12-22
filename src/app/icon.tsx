@@ -13,7 +13,7 @@ export default function Icon() {
           width: "100%",
           height: "100%",
           borderRadius: 14,
-          background: "#0f766e",
+          background: "#1e2a5a",
           color: "#ffffff",
           display: "flex",
           alignItems: "center",

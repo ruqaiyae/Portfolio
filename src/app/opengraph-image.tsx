@@ -18,8 +18,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "linear-gradient(135deg, #f0fdfa 0%, #fcfbf9 60%)",
-          color: "#1c1917",
+          background: "linear-gradient(135deg, #e8f6f3 0%, #ffffff 60%)",
+          color: "#1e2a5a",
           fontFamily: "sans-serif",
         }}
       >
@@ -29,7 +29,7 @@ export default function OpenGraphImage() {
               width: 96,
               height: 96,
               borderRadius: 48,
-              background: "#0f766e",
+              background: "#1e2a5a",
               color: "#ffffff",
               display: "flex",
               alignItems: "center",
@@ -40,17 +40,17 @@ export default function OpenGraphImage() {
           >
             RE
           </div>
-          <div style={{ fontSize: 28, color: "#0f766e", fontWeight: 600 }}>
+          <div style={{ fontSize: 28, color: "#1f7a6e", fontWeight: 600 }}>
             Full-Stack Developer
           </div>
         </div>
         <div style={{ marginTop: 40, fontSize: 76, fontWeight: 700, letterSpacing: -2 }}>
           Ruqaiya Electricwala
         </div>
-        <div style={{ marginTop: 20, fontSize: 36, color: "#57534e", maxWidth: 900 }}>
+        <div style={{ marginTop: 20, fontSize: 36, color: "#45507a", maxWidth: 900 }}>
           Turning ideas into interactive experiences, with and without AI.
         </div>
-        <div style={{ marginTop: 48, width: 120, height: 8, borderRadius: 4, background: "#fb7185" }} />
+        <div style={{ marginTop: 48, width: 120, height: 8, borderRadius: 4, background: "#9eddd2" }} />
       </div>
     ),
     size,

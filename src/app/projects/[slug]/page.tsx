@@ -90,7 +90,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
                 </p>
               ))}
               {section.bullets && (
-                <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-brand">
+                <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-primary">
                   {section.bullets.map((bullet) => (
                     <li key={bullet.slice(0, 40)}>{bullet}</li>
                   ))}
