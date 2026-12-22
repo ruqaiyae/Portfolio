@@ -2,30 +2,48 @@ import Image from "next/image";
 import Link from "next/link";
 import { hero, site } from "@/data/site";
 
-// The photo in a circle with a soft teal glow behind it. Until a photo is
-// added (see `photo` in src/data/site.ts), it shows your initials instead.
-function ProfilePhoto() {
+/*
+  Two looks, switched at 1280px (`xl:`):
+
+  - Phones, tablets and small laptops: white background, your portrait in a
+    navy frame with a mint offset shadow.
+  - Big screens: the full Tahoe photo fills the hero (and sits behind the
+    navbar), with the text in white over a navy fade on the left.
+*/
+
+// The framed portrait, shown below 1280px.
+function FramedPhoto() {
+  if (!site.photo) return null;
   return (
-    <div className="relative mx-auto aspect-square w-56 sm:w-72 md:w-full md:max-w-sm">
-      <div aria-hidden className="absolute -inset-6 rounded-full bg-brand/20 blur-3xl dark:bg-brand/10" />
-      <div className="relative size-full overflow-hidden rounded-full border-4 border-surface bg-primary-soft shadow-xl">
-        {site.photo ? (
-          <Image
-            src={site.photo}
-            alt={`Portrait of ${site.name}`}
-            fill
-            priority
-            sizes="(min-width: 768px) 384px, 288px"
-            className="object-cover"
-          />
-        ) : (
-          <span
-            aria-hidden
-            className="flex size-full items-center justify-center text-6xl font-bold text-primary md:text-7xl"
-          >
-            {site.initials}
-          </span>
-        )}
+    <div className="mx-auto w-full max-w-[300px] md:w-60 lg:w-72 xl:hidden">
+      <Image
+        src={site.photo}
+        alt={`Photo of ${site.name}, smiling in the snow with pine trees behind her`}
+        width={791}
+        height={751}
+        priority
+        sizes="300px"
+        className="aspect-[4/5] w-full rounded-[20px] border-2 border-ink object-cover object-[50%_20%] shadow-[12px_12px_0_var(--brand)]"
+      />
+    </div>
+  );
+}
+
+// The Tahoe photo behind the whole hero, shown from 1280px.
+//
+// The photo is drawn at a fixed size (2310 × 1733) and lined up with the
+// right edge of the page content, so you stay to the right of the text on
+// any wide screen. Past the photo's left edge, the section's navy shows.
+function BackgroundPhoto() {
+  // The page content is 1200px wide and centered, so its right edge is at
+  // 50% + 600px (or the screen edge, if the screen is narrower).
+  const left = "calc(min(50% + 600px, 100%) - 1260px)";
+  return (
+    <div aria-hidden className="absolute inset-0 -z-10 hidden xl:block">
+      <div className="absolute top-[-400px] h-[1733px] w-[2310px]" style={{ left }}>
+        <Image src={site.heroPhoto} alt="" fill priority sizes="2310px" className="object-cover" />
+        {/* The navy fade that keeps the text readable, clearing before it reaches you */}
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(18,26,60,0.9)_0px,rgba(18,26,60,0.78)_528px,rgba(18,26,60,0.2)_765px,rgba(18,26,60,0)_924px)]" />
       </div>
     </div>
   );
@@ -33,51 +51,54 @@ function ProfilePhoto() {
 
 export function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
-      {/* A faint teal wash across the top of the page, as in the mockup */}
-      <div
-        aria-hidden
-        className="absolute inset-x-0 top-0 -z-10 h-full bg-linear-to-b from-primary-soft to-transparent"
-      />
-      <div className="mx-auto grid w-full max-w-[1200px] items-center gap-12 px-6 py-16 md:grid-cols-[1.4fr_1fr] md:py-24">
-        <div className="order-2 md:order-1">
+    // xl:-mt-16 pulls the hero up behind the 64px navbar, so the photo
+    // starts at the very top of the page.
+    <section
+      aria-labelledby="hero-title"
+      className="relative isolate overflow-hidden xl:-mt-16 xl:bg-[#121a3c]"
+    >
+      <BackgroundPhoto />
+      <div className="mx-auto grid w-full max-w-[1200px] items-center gap-12 px-6 py-14 md:grid-cols-[minmax(0,1fr)_auto] md:py-20 xl:grid-cols-1 xl:pt-[180px] xl:pb-[170px]">
+        <div>
           {/* Each line is its own block that never wraps, so the breaks stay
               exactly where you chose. The font shrinks on smaller screens so
               the longest line still fits. */}
           <h1
             id="hero-title"
-            className="text-[clamp(1.35rem,7.4vw,2.25rem)] leading-tight tracking-tight sm:text-5xl md:text-[2.1rem] lg:text-[2.9rem] xl:text-[3.25rem]"
+            className="text-[clamp(1.3rem,6.4vw,2.25rem)] leading-[1.1] font-medium tracking-tight sm:text-5xl md:text-[2.1rem] lg:text-[2.9rem] xl:text-[3.75rem] xl:text-white"
           >
-            {hero.headingBold.map((line) => (
-              <span key={line} className="block font-bold whitespace-nowrap">
-                {line}{" "}
-              </span>
-            ))}
+            <span className="block font-bold whitespace-nowrap">{hero.headingBold[0]} </span>
+            <span className="block font-bold whitespace-nowrap">
+              a{" "}
+              <span className="highlight xl:rounded-lg xl:bg-brand xl:bg-none xl:px-2.5 xl:text-[#1e2a5a]">
+                {site.role}
+              </span>{" "}
+            </span>
             {hero.headingRest.map((line) => (
               <span key={line} className="block whitespace-nowrap">
                 {line}{" "}
               </span>
             ))}
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{hero.subheading}</p>
-          <div className="mt-8 flex flex-wrap gap-4">
+          <p className="mt-7 max-w-[640px] text-lg leading-relaxed text-muted md:text-[1.1875rem] xl:text-[#dce3f3]">
+            {hero.subheading}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
             <Link
               href="/#projects"
-              className="rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover"
+              className="rounded-[10px] bg-foreground px-6 py-3.5 font-semibold text-background transition-colors hover:bg-primary xl:bg-brand xl:text-[#1e2a5a] xl:hover:bg-white"
             >
-              View my work
+              See my work
             </Link>
             <Link
               href="/#contact"
-              className="rounded-lg border border-border bg-surface px-6 py-3 font-semibold shadow-sm transition-colors hover:border-primary hover:text-primary"
+              className="rounded-[10px] border-2 border-foreground px-6 py-3 font-semibold transition-colors hover:border-primary hover:text-primary xl:border-white xl:text-white xl:hover:border-brand xl:hover:text-brand"
             >
               Get in touch
             </Link>
           </div>
         </div>
-        <div className="order-1 md:order-2">
-          <ProfilePhoto />
-        </div>
+        <FramedPhoto />
       </div>
     </section>
   );

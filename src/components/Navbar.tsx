@@ -10,8 +10,8 @@ import { ThemeToggle } from "./ThemeToggle";
 
 // "/#about" means: go to the home page, then scroll to the section with id="about".
 const links = [
-  { label: "Work", href: "/#projects" },
   { label: "About", href: "/#about" },
+  { label: "Work", href: "/#projects" },
   { label: "Experience", href: "/#experience" },
 ];
 
@@ -51,6 +51,17 @@ export function Navbar() {
     }
   }
 
+  // At the top of the home page on big screens, the navbar sits on the Tahoe
+  // photo: see-through, with white text. Once you scroll, it turns solid.
+  const [atTop, setAtTop] = useState(true);
+  useEffect(() => {
+    const update = () => setAtTop(window.scrollY < 24);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  const onPhoto = pathname === "/" && atTop && !open;
+
   // Runs whenever the page changes. If we just came home via your name,
   // make sure we land at the top.
   useEffect(() => {
@@ -61,13 +72,23 @@ export function Navbar() {
   }, [pathname]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-50 border-b transition-colors ${
+        onPhoto
+          ? "border-border/60 bg-background/80 backdrop-blur-md xl:border-transparent xl:bg-transparent xl:backdrop-blur-none"
+          : "border-border/60 bg-background/80 backdrop-blur-md"
+      }`}
+    >
       <nav
         aria-label="Main"
         className="mx-auto flex h-16 w-full max-w-[1200px] items-center justify-between px-6"
         onKeyDown={(e) => e.key === "Escape" && close()}
       >
-        <Link href="/" onClick={handleNameClick} className="text-lg font-semibold tracking-tight">
+        <Link
+          href="/"
+          onClick={handleNameClick}
+          className={`font-display text-xl font-bold tracking-tight ${onPhoto ? "xl:text-white" : ""}`}
+        >
           {site.name}
         </Link>
 
@@ -77,18 +98,24 @@ export function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-muted transition-colors hover:text-foreground"
+              className={`font-medium transition-colors ${
+                onPhoto ? "text-foreground hover:text-primary xl:text-white xl:hover:text-brand" : "text-foreground hover:text-primary"
+              }`}
             >
               {link.label}
             </Link>
           ))}
           <Link
             href="/#contact"
-            className="rounded-full bg-primary-soft px-4 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+            className={`rounded-full px-[18px] py-2.5 font-semibold transition-colors ${
+              onPhoto
+                ? "bg-foreground text-background hover:bg-primary xl:bg-white xl:text-[#1e2a5a] xl:hover:bg-brand"
+                : "bg-foreground text-background hover:bg-primary"
+            }`}
           >
-            Contact
+            Say hello
           </Link>
-          <ThemeToggle />
+          <ThemeToggle className={onPhoto ? "xl:text-white xl:hover:bg-white/10" : ""} />
         </div>
 
         {/* Phone controls: theme toggle and the ☰ button */}
@@ -111,7 +138,7 @@ export function Navbar() {
       {open && (
         <div id="mobile-menu" className="border-t border-border bg-background md:hidden">
           <ul className="mx-auto flex max-w-[1200px] flex-col px-6 py-4">
-            {[...links, { label: "Contact", href: "/#contact" }].map((link) => (
+            {[...links, { label: "Say hello", href: "/#contact" }].map((link) => (
               <li key={link.href}>
                 <Link
                   href={link.href}

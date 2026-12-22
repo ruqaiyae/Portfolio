@@ -144,16 +144,20 @@ body {
   The mint highlighter behind "Full-Stack Developer" and "together": the
   bottom half of the line is painted mint. In dark mode the light text would
   sit on pale mint, so the whole word becomes a solid mint label instead.
+  It sits in the "components" layer so Tailwind classes can still change it
+  (the hero turns it into a solid label over the photo).
 */
-.highlight {
-  background: linear-gradient(transparent 55%, var(--brand) 55%);
-  padding: 0 0.15em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
+@layer components {
+  .highlight {
+    background: linear-gradient(transparent 55%, var(--brand) 55%);
+    padding: 0 0.15em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
 
-.dark .highlight {
-  background: var(--brand);
-  color: #1e2a5a;
-  border-radius: 0.2em;
+  .dark .highlight {
+    background: var(--brand);
+    color: #1e2a5a;
+    border-radius: 0.2em;
+  }
 }

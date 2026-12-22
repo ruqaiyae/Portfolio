@@ -4,7 +4,7 @@
 
 import { MoonIcon, SunIcon } from "./icons";
 
-export function ThemeToggle() {
+export function ThemeToggle({ className = "" }: { className?: string }) {
   function toggle() {
     // Adds class="dark" to <html> if it's missing, removes it if present.
     const isDark = document.documentElement.classList.toggle("dark");
@@ -21,7 +21,7 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label="Switch between light and dark mode"
-      className="rounded-full p-2 text-muted transition-colors hover:bg-surface-muted hover:text-foreground"
+      className={`rounded-full p-2 text-muted transition-colors hover:bg-surface-muted hover:text-foreground ${className}`}
     >
       {/* Both icons are always in the page; CSS shows the right one, so
           the button never flickers while the page loads. */}
