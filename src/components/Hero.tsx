@@ -51,6 +51,23 @@ function BackgroundPhoto() {
   );
 }
 
+// On phones the headline wraps naturally, but this phrase always stays on
+// one line. The headline's phone size (8.8vw − 4px, at most 30px) is
+// worked out so the phrase fits the screen width on any phone.
+const KEEP_TOGETHER = "interactive experiences,";
+
+function KeepTogether({ line }: { line: string }) {
+  const at = line.indexOf(KEEP_TOGETHER);
+  if (at < 0) return <>{line}</>;
+  return (
+    <>
+      {line.slice(0, at)}
+      <span className="whitespace-nowrap">{KEEP_TOGETHER}</span>
+      {line.slice(at + KEEP_TOGETHER.length)}
+    </>
+  );
+}
+
 export function Hero() {
   return (
     // xl:-mt-16 pulls the hero up behind the 64px navbar, so the photo
@@ -68,18 +85,18 @@ export function Hero() {
               wraps naturally like normal text. */}
           <h1
             id="hero-title"
-            className="text-[clamp(1.75rem,8vw,1.875rem)] leading-[1.15] font-medium tracking-tight sm:text-[2.25rem] md:leading-[1.1] md:text-[2.1rem] lg:text-[2.9rem] xl:text-[3.75rem] xl:text-white"
+            className="text-[clamp(1.25rem,calc(8.8vw-4px),1.875rem)] leading-[1.15] font-medium tracking-tight sm:text-[2.25rem] md:leading-[1.1] md:text-[2.1rem] lg:text-[2.9rem] xl:text-[3.75rem] xl:text-white"
           >
             <span className="font-bold md:block md:whitespace-nowrap">{hero.headingBold[0]} </span>
             <span className="font-bold md:block md:whitespace-nowrap">
               a{" "}
-              <span className="highlight xl:rounded-lg xl:bg-brand xl:bg-none xl:px-2.5 xl:text-[#1e2a5a]">
+              <span className="highlight whitespace-nowrap xl:rounded-lg xl:bg-brand xl:bg-none xl:px-2.5 xl:text-[#1e2a5a]">
                 {site.role}
               </span>{" "}
             </span>
             {hero.headingRest.map((line) => (
               <span key={line} className="md:block md:whitespace-nowrap">
-                {line}{" "}
+                <KeepTogether line={line} />{" "}
               </span>
             ))}
           </h1>
