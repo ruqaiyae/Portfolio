@@ -1,8 +1,10 @@
 // Recommendations from LinkedIn, copied word for word.
 // `highlight` is one sentence taken exactly from the text, shown large on the card.
-// `paragraphs` is the full recommendation: the first two show, the rest open with "Read more".
+// `paragraphs` is the full recommendation. The home-page card shows the start
+// of the first one; "Read more" opens the whole text at /recommendations/<slug>.
 
 export type Recommendation = {
+  slug: string; // the end of the page address: /recommendations/<slug>
   name: string;
   initials: string;
   title: string; // their job title
@@ -13,6 +15,7 @@ export type Recommendation = {
 
 export const recommendations: Recommendation[] = [
   {
+    slug: "robert-gardner",
     name: "Robert Gardner, Ph.D.",
     initials: "RG",
     title: "Software Engineer and Instructor, Retired",
@@ -28,12 +31,13 @@ export const recommendations: Recommendation[] = [
     ],
   },
   {
+    slug: "annalicia-anaya-burwell",
     name: "Annalicia Anaya-Burwell",
     initials: "AA",
     title: "Business Operations, Teamshares",
     relationship: "My mentor at LearningFuze",
     highlight:
-      "I am confident that her unique combination of teaching experience and development expertise makes her a valuable asset to any organization.",
+      "From day one, she stood out for her strong technical skills and her ability to quickly grasp complex concepts.",
     paragraphs: [
       "I had the pleasure of working with Ruqaiya during her time in the LearningFuze Web Development Program, and I can confidently say she is an outstanding candidate for any development team. From day one, she stood out for her strong technical skills and her ability to quickly grasp complex concepts. What truly sets her apart is the way she actively deepens her understanding by asking thoughtful, strategic questions that reflect both curiosity and critical thinking.",
       "Ruqaiya consistently went above and beyond throughout the program, seizing every opportunity to challenge herself and grow as a developer. She approaches learning with intention and determination, and it was clear she was committed to getting the most out of her time in the program.",
@@ -45,3 +49,7 @@ export const recommendations: Recommendation[] = [
 // Where visitors can see the originals
 export const recommendationsUrl =
   "https://www.linkedin.com/in/ruqaiya-electricwala/details/recommendations/";
+
+export function getRecommendation(slug: string) {
+  return recommendations.find((rec) => rec.slug === slug);
+}
