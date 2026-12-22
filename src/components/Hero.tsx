@@ -88,12 +88,14 @@ export function Hero() {
             className="text-[clamp(1.25rem,calc(8.8vw-4px),1.875rem)] leading-[1.15] font-medium tracking-tight sm:text-[2.25rem] md:leading-[1.1] md:text-[2.1rem] lg:text-[2.9rem] xl:text-[3.75rem] xl:text-white"
           >
             <span className="font-bold md:block md:whitespace-nowrap">{hero.headingBold[0]} </span>
-            <span className="font-bold md:block md:whitespace-nowrap">
+            {/* "a Full-Stack Developer" always stays together on one line */}
+            <span className="font-bold whitespace-nowrap md:block">
               a{" "}
               <span className="highlight whitespace-nowrap xl:rounded-lg xl:bg-brand xl:bg-none xl:px-2.5 xl:text-[#1e2a5a]">
                 {site.role}
-              </span>{" "}
-            </span>
+              </span>
+            </span>{" "}
+            {/* ↑ this space sits outside the group, so the line can break after it */}
             {hero.headingRest.map((line) => (
               <span key={line} className="md:block md:whitespace-nowrap">
                 <KeepTogether line={line} />{" "}
