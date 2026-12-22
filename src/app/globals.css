@@ -12,59 +12,64 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Page and card backgrounds: a warm off-white, with white cards on top */
-  --background: #fcfbf9;
+  /* Page and card backgrounds */
+  --background: #ffffff;
   --surface: #ffffff;
-  --surface-muted: #f5f3f0;
+  --surface-muted: #f4f6fb;
 
-  /* Text: near-black for headings and body, softer gray for secondary text */
-  --foreground: #1c1917;
-  --muted: #57534e;
+  /* Text: navy for headings and body, a softer navy for secondary text */
+  --foreground: #1e2a5a;
+  --muted: #45507a;
 
-  /* Thin lines around cards, buttons and dividers */
-  --border: #e7e5e4;
+  /* Thin lines around cards and between rows */
+  --border: #d5dcec;
+
+  /* Strong navy lines: section dividers, card outlines, offset shadows */
+  --ink: #1e2a5a;
 
   /*
-    Teal. #14B8A6 is the brand color, used for decoration (glows, focus
-    rings). Text and buttons use the deeper #0F766E so they pass WCAG AA
-    contrast against white.
+    Mint, picked from the backpack strap in the Tahoe photo. Decoration only
+    (the highlighter, the photo shadow, initials circles), never small text:
+    it's too pale to read on white.
   */
-  --brand: #14b8a6;
-  --primary: #0f766e;
-  --primary-hover: #115e59;
-  --primary-foreground: #ffffff;
-  --primary-soft: #f0fdfa;
+  --brand: #9eddd2;
 
-  /* Coral: small highlights only */
-  --accent: #fb7185;
-  --accent-strong: #be123c;
-  --accent-soft: #fff1f2;
+  /*
+    Deep teal: the mint darkened toward the pine trees in the photo. Used for
+    section labels, links and buttons; it passes WCAG AA contrast on white.
+  */
+  --primary: #1f7a6e;
+  --primary-hover: #185f56;
+  --primary-foreground: #ffffff;
+  --primary-soft: #e8f6f3;
+
+  /* Soft navy tags */
+  --accent: #45507a;
+  --accent-strong: #1e2a5a;
+  --accent-soft: #e9edf6;
 }
 
 .dark {
-  /*
-    A dimmed version of the light theme: warm charcoal (like the light
-    theme's warm off-white, with the lights turned down) instead of a cold
-    green-black, and a softer teal that doesn't glare.
-  */
-  --background: #1c1a18;
-  --surface: #252220;
-  --surface-muted: #2c2926;
+  /* Deep navy night version of the same palette */
+  --background: #0f1630;
+  --surface: #172042;
+  --surface-muted: #1d2850;
 
-  --foreground: #ede8e3;
-  --muted: #a8a29e;
+  --foreground: #e8ecf7;
+  --muted: #a9b3d1;
 
-  --border: #3a3532;
+  --border: #2c3866;
+  --ink: #3a4a86;
 
-  --brand: #14b8a6;
-  --primary: #5fcfc0;
-  --primary-hover: #86ddd1;
-  --primary-foreground: #14302c;
-  --primary-soft: #1f2826;
+  --brand: #9eddd2;
+  --primary: #7fd3c5;
+  --primary-hover: #a3e2d7;
+  --primary-foreground: #0f1630;
+  --primary-soft: #17323a;
 
-  --accent: #fb7185;
-  --accent-strong: #fda4af;
-  --accent-soft: #33201f;
+  --accent: #a9b3d1;
+  --accent-strong: #c9d3f0;
+  --accent-soft: #1d2850;
 }
 
 /*
@@ -78,6 +83,7 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-ink: var(--ink);
   --color-brand: var(--brand);
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
@@ -87,8 +93,9 @@
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
 
-  /* Inter, loaded in layout.tsx */
+  /* Inter for text and Space Grotesk for headings, loaded in layout.tsx */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
 }
 
 html {
@@ -109,7 +116,7 @@ body {
 
 /* A visible teal outline when someone moves through the page with the keyboard */
 :focus-visible {
-  outline: 2px solid var(--brand);
+  outline: 2px solid var(--primary);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -123,6 +130,7 @@ body {
   h1,
   h2,
   h3 {
+    font-family: var(--font-display);
     text-wrap: balance;
   }
 
@@ -130,4 +138,22 @@ body {
   li {
     text-wrap: pretty;
   }
+}
+
+/*
+  The mint highlighter behind "Full-Stack Developer" and "together": the
+  bottom half of the line is painted mint. In dark mode the light text would
+  sit on pale mint, so the whole word becomes a solid mint label instead.
+*/
+.highlight {
+  background: linear-gradient(transparent 55%, var(--brand) 55%);
+  padding: 0 0.15em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.dark .highlight {
+  background: var(--brand);
+  color: #1e2a5a;
+  border-radius: 0.2em;
 }

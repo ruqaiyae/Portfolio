@@ -9,9 +9,10 @@ export const site = {
   email: "ruqaiyaelectricwala@gmail.com",
   github: "https://github.com/ruqaiyae",
   linkedin: "https://www.linkedin.com/in/ruqaiya-electricwala/",
-  // To show your photo: put it in the `public` folder (for example
-  // public/ruqaiya.jpg) and change null to "/ruqaiya.jpg".
-  photo: null as string | null,
+  // Your portrait (shown framed on phones and tablets) and the full Tahoe
+  // photo (the hero background on big screens). Both live in /public.
+  photo: "/ruqaiya.jpg" as string | null,
+  heroPhoto: "/tahoe.jpg",
 };
 
 export const hero = {
