@@ -75,7 +75,7 @@ export function Navbar() {
     <header
       className={`sticky top-0 z-50 border-b transition-colors ${
         onPhoto
-          ? "border-border/60 bg-background/80 backdrop-blur-md xl:border-transparent xl:bg-transparent xl:backdrop-blur-none"
+          ? "border-border/60 bg-background/80 backdrop-blur-md md:border-transparent md:bg-transparent md:backdrop-blur-none"
           : "border-border/60 bg-background/80 backdrop-blur-md"
       }`}
     >
@@ -87,7 +87,7 @@ export function Navbar() {
         <Link
           href="/"
           onClick={handleNameClick}
-          className={`font-display text-lg font-bold md:text-xl tracking-tight ${onPhoto ? "xl:text-white" : ""}`}
+          className={`font-display text-lg font-bold md:text-xl tracking-tight ${onPhoto ? "md:text-white" : ""}`}
         >
           {site.name}
         </Link>
@@ -99,7 +99,7 @@ export function Navbar() {
               key={link.href}
               href={link.href}
               className={`font-medium transition-colors ${
-                onPhoto ? "text-foreground hover:text-primary xl:text-white xl:hover:text-brand" : "text-foreground hover:text-primary"
+                onPhoto ? "text-foreground hover:text-primary md:text-white md:hover:text-brand" : "text-foreground hover:text-primary"
               }`}
             >
               {link.label}
@@ -109,13 +109,13 @@ export function Navbar() {
             href="/#contact"
             className={`rounded-full px-[18px] py-2.5 font-semibold transition-colors ${
               onPhoto
-                ? "bg-foreground text-background hover:bg-primary xl:bg-white xl:text-[#1e2a5a] xl:hover:bg-brand"
+                ? "bg-foreground text-background hover:bg-primary md:bg-white md:text-[#1e2a5a] md:hover:bg-brand"
                 : "bg-foreground text-background hover:bg-primary"
             }`}
           >
             Say hello
           </Link>
-          <ThemeToggle className={onPhoto ? "xl:text-white xl:hover:bg-white/10" : ""} />
+          <ThemeToggle className={onPhoto ? "md:text-white md:hover:bg-white/10" : ""} />
         </div>
 
         {/* Phone controls: theme toggle and the ☰ button */}
